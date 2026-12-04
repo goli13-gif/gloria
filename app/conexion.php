@@ -1,6 +1,6 @@
 <?php
 
-$host = 'db';
+$host = getenv('INFRA_DB_HOST') ?: 'db';
 $base = getenv('INFRA_DB_NAME');
 $usuario = getenv('INFRA_DB_USER');
 $password = getenv('INFRA_DB_PASSWORD');
