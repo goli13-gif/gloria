@@ -14,7 +14,8 @@ services:
       - red_proyecto
 
   wordpress:
-    image: wordpress:php8.3-apache
+    build: .
+    image: infraestructura-wordpress:local
     container_name: wordpress
     restart: unless-stopped
     depends_on:
@@ -26,8 +27,13 @@ services:
       WORDPRESS_DB_NAME: wordpress
       WORDPRESS_DB_USER: wpuser
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      INFRA_DB_HOST: db
+      INFRA_DB_NAME: ${INFRA_DB_NAME}
+      INFRA_DB_USER: ${INFRA_DB_USER}
+      INFRA_DB_PASSWORD: ${INFRA_DB_PASSWORD}
     volumes:
       - wordpress_data:/var/www/html
+      - ./app:/var/www/html/app
     networks:
       - red_proyecto
 
@@ -38,4 +44,3 @@ volumes:
 networks:
   red_proyecto:
     driver: bridge
-

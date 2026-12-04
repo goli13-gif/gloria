@@ -1,0 +1,856 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InfraTI | Proyecto Final</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: #e2e8f0;
+}
+
+header {
+    background: #111c30;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #334155;
+}
+
+.logo {
+    color: #38bdf8;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+    display: inline-block;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+.hero {
+    padding: 100px 8%;
+    text-align: center;
+    background: linear-gradient(135deg, #0f172a, #075985);
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 58px);
+    margin: 20px 0;
+    color: white;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.7;
+    color: #cbd5e1;
+}
+
+.etiqueta {
+    color: #67e8f9;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+section {
+    padding: 50px 6%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+h2 {
+    color: #38bdf8;
+    font-size: 30px;
+}
+
+h3 {
+    color: #7dd3fc;
+}
+
+p {
+    line-height: 1.7;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.tarjeta {
+    background: #172033;
+    padding: 25px;
+    border: 1px solid #334155;
+    border-radius: 15px;
+}
+
+.tarjeta:hover {
+    border-color: #38bdf8;
+}
+
+.panel {
+    background: #172033;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #334155;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #cbd5e1;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #38bdf8;
+}
+
+button, .boton {
+    display: inline-block;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    background: #0284c7;
+    color: white;
+}
+
+button:hover, .boton:hover {
+    filter: brightness(1.15);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.acciones {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.guardar {
+    background: #15803d;
+}
+
+.editar {
+    background: #b45309;
+}
+
+.eliminar {
+    background: #dc2626;
+}
+
+.cancelar {
+    background: #475569;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+}
+
+th {
+    background: #0f172a;
+    color: #38bdf8;
+}
+
+td button {
+    margin: 3px;
+    padding: 9px 12px;
+}
+
+tr:hover {
+    background: #1e293b;
+}
+
+#mensaje {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    display: none;
+}
+
+.exito {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+.error {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+.aviso {
+    background: #713f12;
+    color: #fef3c7;
+}
+
+footer {
+    background: #070d18;
+    padding: 35px;
+    text-align: center;
+    border-top: 1px solid #334155;
+    color: #94a3b8;
+}
+
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero {
+        padding: 65px 20px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">INFRA TI</div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#proyecto">Proyecto</a>
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#registro">Registro</a>
+        <a href="#usuarios">Usuarios</a>
+    </nav>
+</header>
+
+<div class="hero" id="inicio">
+
+    <span class="etiqueta">PROYECTO FINAL ACADEMICO</span>
+
+    <h1>Infraestructura de Servicios TI</h1>
+
+    <p>
+        Implementacion de servicios informaticos mediante
+        virtualizacion, contenedores, bases de datos,
+        servidores web y correo electronico.
+    </p>
+
+    <a class="boton" href="#registro">
+        Registrar usuario
+    </a>
+
+</div>
+
+<section id="proyecto">
+
+    <h2>Acerca del proyecto</h2>
+
+    <div class="panel">
+        <p>
+            Este proyecto tiene como finalidad implementar
+            una infraestructura tecnologica que permita
+            administrar servicios web, almacenar informacion
+            y automatizar procesos mediante herramientas
+            de software y servicios en la nube.
+        </p>
+
+        <p>
+            La plataforma integra un sistema CRUD para
+            registrar, consultar, actualizar y eliminar
+            usuarios mediante una base de datos MariaDB.
+        </p>
+    </div>
+
+</section>
+
+<section id="arquitectura">
+
+    <h2>Arquitectura tecnologica</h2>
+
+    <div class="tarjetas">
+
+        <div class="tarjeta">
+            <h3>01 | VirtualBox</h3>
+            <p>Entorno de virtualizacion para ejecutar
+            el sistema operativo invitado.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>02 | Kali Linux</h3>
+            <p>Sistema operativo utilizado para
+            administrar la infraestructura.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>03 | Docker</h3>
+            <p>Administracion de contenedores
+            y servicios mediante Docker Compose.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>04 | Apache y PHP</h3>
+            <p>Servidor web y procesamiento de las
+            operaciones de la plataforma.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>05 | MariaDB</h3>
+            <p>Almacenamiento persistente de los
+            registros de usuarios.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>06 | WordPress</h3>
+            <p>Gestion de contenido y autenticacion
+            de administradores.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>07 | Brevo</h3>
+            <p>Servicio de notificaciones
+            automaticas por correo electronico.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>08 | GitHub</h3>
+            <p>Control de versiones y almacenamiento
+            del codigo fuente del proyecto.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>09 | Railway</h3>
+            <p>Plataforma para el despliegue
+            de servicios en la nube.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="registro">
+
+    <h2>Registro de usuarios</h2>
+
+    <div class="panel">
+
+        <p>
+            Completa los datos para registrar un usuario
+            en la base de datos.
+        </p>
+
+        <form id="formulario">
+
+            <input type="hidden" id="id">
+
+            <div>
+                <label for="nombre">Nombre completo</label>
+
+                <input type="text"
+                       id="nombre"
+                       placeholder="Escribe tu nombre"
+                       maxlength="150"
+                       required>
+            </div>
+
+            <div>
+                <label for="correo">Correo electronico</label>
+
+                <input type="email"
+                       id="correo"
+                       placeholder="usuario@correo.com"
+                       maxlength="150"
+                       required>
+            </div>
+
+            <div>
+                <label for="telefono">Numero telefonico</label>
+
+                <input type="tel"
+                       id="telefono"
+                       placeholder="Escribe tu telefono"
+                       maxlength="20"
+                       required>
+            </div>
+
+            <div>
+                <label for="profesion">Profesion</label>
+
+                <select id="profesion" required>
+
+                    <option value="">
+                        Selecciona una profesion
+                    </option>
+
+                    <option>Estudiante</option>
+                    <option>Docente</option>
+                    <option>Ingenieria en Sistemas</option>
+                    <option>Ingenieria Informatica</option>
+                    <option>Desarrollador de Software</option>
+                    <option>Administrador de Redes</option>
+                    <option>Especialista en Ciberseguridad</option>
+                    <option>Tecnico en Informatica</option>
+                    <option>Contador</option>
+                    <option>Administrador</option>
+                    <option>Medico</option>
+                    <option>Abogado</option>
+                    <option>Arquitecto</option>
+                    <option>Otro</option>
+
+                </select>
+            </div>
+
+            <div class="acciones">
+
+                <button type="submit"
+                        id="btnGuardar"
+                        class="guardar">
+                    Guardar registro
+                </button>
+
+                <button type="button"
+                        class="cancelar"
+                        onclick="limpiarFormulario()">
+                    Cancelar / Limpiar
+                </button>
+
+            </div>
+
+        </form>
+
+        <div id="mensaje" role="status"></div>
+
+        <p id="acceso"></p>
+
+    </div>
+
+</section>
+
+<section id="usuarios">
+
+    <h2>Usuarios registrados</h2>
+
+    <div class="panel">
+
+        <p>
+            Consulta y administra los registros
+            almacenados en MariaDB.
+        </p>
+
+        <p>
+            Total de registros:
+            <strong id="total">0</strong>
+        </p>
+
+        <button onclick="cargarUsuarios()">
+            Actualizar tabla
+        </button>
+
+        <br><br>
+
+        <div class="tabla-contenedor">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Telefono</th>
+                        <th>Profesion</th>
+                        <th>Fecha de registro</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaUsuarios"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h3>Infraestructura de Servicios TI</h3>
+
+    <p>Proyecto Final Academico</p>
+
+    <p>
+        Kali Linux | Docker | Apache | PHP |
+        MariaDB | WordPress | Brevo | GitHub
+    </p>
+
+    <p>2026 - Proyecto de infraestructura tecnologica</p>
+
+</footer>
+
+<script>
+
+let nonce = '';
+let usuarios = [];
+
+const formulario = document.getElementById('formulario');
+const btnGuardar = document.getElementById('btnGuardar');
+
+btnGuardar.disabled = true;
+
+function mostrarMensaje(texto, tipo = 'exito') {
+
+    const mensaje = document.getElementById('mensaje');
+
+    mensaje.textContent = texto;
+    mensaje.className = tipo;
+    mensaje.style.display = 'block';
+}
+
+async function peticion(archivo, datos = null) {
+
+    const opciones = {
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: {
+            'X-WP-Nonce': nonce
+        }
+    };
+
+    if (datos !== null) {
+
+        opciones.method = 'POST';
+
+        opciones.headers['Content-Type'] =
+            'application/json';
+
+        opciones.body = JSON.stringify(datos);
+    }
+
+    const respuesta = await fetch(archivo, opciones);
+
+    const resultado = await respuesta.json();
+
+    if (!respuesta.ok || resultado.success === false) {
+
+        throw new Error(
+            resultado.message || 'Error en la solicitud'
+        );
+    }
+
+    return resultado;
+}
+
+async function iniciarSesion() {
+
+    try {
+
+        const resultado = await peticion('sesion.php');
+
+        nonce = resultado.nonce;
+
+        btnGuardar.disabled = false;
+
+        document.getElementById('acceso').textContent =
+            'Sesion de administrador autorizada.';
+
+        await cargarUsuarios();
+
+    } catch (error) {
+
+        btnGuardar.disabled = true;
+
+        mostrarMensaje(
+            'Inicia sesion en WordPress como administrador.',
+            'aviso'
+        );
+
+        const acceso = document.getElementById('acceso');
+
+        acceso.textContent = '';
+
+        const enlace = document.createElement('a');
+
+        enlace.href = '../wp-login.php?redirect_to=' +
+            encodeURIComponent(window.location.href);
+
+        enlace.textContent = 'Iniciar sesion en WordPress';
+
+        enlace.className = 'boton';
+
+        acceso.appendChild(enlace);
+    }
+}
+
+formulario.addEventListener('submit', async function(evento) {
+
+    evento.preventDefault();
+
+    const id = document.getElementById('id').value;
+
+    const datos = {
+        nombre: document.getElementById('nombre').value.trim(),
+        correo: document.getElementById('correo').value.trim(),
+        telefono: document.getElementById('telefono').value.trim(),
+        profesion: document.getElementById('profesion').value
+    };
+
+    btnGuardar.disabled = true;
+
+    try {
+
+        let archivo = 'guardar.php';
+
+        if (id) {
+
+            datos.id = Number(id);
+            archivo = 'editar.php';
+        }
+
+        const resultado = await peticion(archivo, datos);
+
+        limpiarFormulario();
+
+        await cargarUsuarios();
+
+        mostrarMensaje(
+            resultado.message || 'Operacion exitosa',
+            resultado.correo_enviado === false
+                ? 'aviso'
+                : 'exito'
+        );
+
+    } catch (error) {
+
+        mostrarMensaje(error.message, 'error');
+
+    } finally {
+
+        btnGuardar.disabled = !nonce;
+    }
+});
+
+async function cargarUsuarios() {
+
+    try {
+
+        const resultado = await peticion('consultar.php');
+
+        usuarios = Array.isArray(resultado)
+            ? resultado
+            : resultado.usuarios || resultado.data || resultado.datos;
+
+        if (!Array.isArray(usuarios)) {
+
+            throw new Error('Formato de registros no reconocido');
+        }
+
+        const tabla = document.getElementById('tablaUsuarios');
+
+        tabla.replaceChildren();
+
+        document.getElementById('total').textContent =
+            usuarios.length;
+
+        usuarios.forEach(function(usuario) {
+
+            const fila = document.createElement('tr');
+
+            const campos = [
+                usuario.id,
+                usuario.nombre,
+                usuario.correo,
+                usuario.telefono,
+                usuario.profesion,
+                usuario.fecha_registro
+            ];
+
+            campos.forEach(function(valor) {
+
+                const celda = document.createElement('td');
+
+                celda.textContent = valor ?? '';
+
+                fila.appendChild(celda);
+            });
+
+            const acciones = document.createElement('td');
+
+            const editar = document.createElement('button');
+
+            editar.textContent = 'Editar';
+            editar.className = 'editar';
+
+            editar.onclick = function() {
+
+                editarUsuario(usuario);
+            };
+
+            const eliminar = document.createElement('button');
+
+            eliminar.textContent = 'Eliminar';
+            eliminar.className = 'eliminar';
+
+            eliminar.onclick = function() {
+
+                eliminarUsuario(usuario.id);
+            };
+
+            acciones.appendChild(editar);
+            acciones.appendChild(eliminar);
+
+            fila.appendChild(acciones);
+
+            tabla.appendChild(fila);
+        });
+
+    } catch (error) {
+
+        usuarios = [];
+
+        document.getElementById('tablaUsuarios')
+            .replaceChildren();
+
+        document.getElementById('total').textContent = '0';
+
+        mostrarMensaje(error.message, 'error');
+    }
+}
+
+function editarUsuario(usuario) {
+
+    document.getElementById('id').value = usuario.id;
+
+    document.getElementById('nombre').value =
+        usuario.nombre;
+
+    document.getElementById('correo').value =
+        usuario.correo;
+
+    document.getElementById('telefono').value =
+        usuario.telefono;
+
+    const profesion = document.getElementById('profesion');
+
+    if (![...profesion.options].some(
+        opcion => opcion.value === usuario.profesion
+    )) {
+
+        profesion.add(new Option(
+            usuario.profesion,
+            usuario.profesion
+        ));
+    }
+
+    profesion.value = usuario.profesion;
+
+    btnGuardar.textContent = 'Actualizar registro';
+
+    document.getElementById('registro')
+        .scrollIntoView({ behavior: 'smooth' });
+
+    mostrarMensaje(
+        'Modifica los datos y presiona Actualizar registro.',
+        'aviso'
+    );
+}
+
+async function eliminarUsuario(id) {
+
+    if (!confirm('Deseas eliminar este usuario permanentemente?')) {
+
+        return;
+    }
+
+    try {
+
+        const resultado = await peticion(
+            'eliminar.php',
+            { id: Number(id) }
+        );
+
+        limpiarFormulario();
+
+        await cargarUsuarios();
+
+        mostrarMensaje(resultado.message, 'exito');
+
+    } catch (error) {
+
+        mostrarMensaje(error.message, 'error');
+    }
+
+    document.getElementById('registro')
+        .scrollIntoView({ behavior: 'smooth' });
+}
+
+function limpiarFormulario() {
+
+    formulario.reset();
+
+    document.getElementById('id').value = '';
+
+    btnGuardar.textContent = 'Guardar registro';
+
+    document.getElementById('mensaje').style.display =
+        'none';
+}
+
+iniciarSesion();
+
+</script>
+
+</body>
+</html>
