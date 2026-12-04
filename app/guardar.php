@@ -52,6 +52,17 @@ if (
 
 try {
 
+    $conexion->exec("
+        CREATE TABLE IF NOT EXISTS usuarios (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            nombre VARCHAR(150) NOT NULL,
+            correo VARCHAR(150) NOT NULL UNIQUE,
+            telefono VARCHAR(20) NOT NULL,
+            profesion VARCHAR(100) NOT NULL,
+            fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    ");
+
     $sql = "INSERT INTO usuarios
             (nombre, correo, telefono, profesion)
             VALUES
